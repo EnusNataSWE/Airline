@@ -18,7 +18,7 @@ return new class extends Migration
             $table->dateTime('date_time');
             $table->timestamps();
 
-            $table->foreignId('airplanes_id')->constrained();
+            $table->foreignId('airplanes_id')->constrained()->onDelete('cascade')->onUpdate('cascade');
         });
     }
 

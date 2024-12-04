@@ -16,8 +16,8 @@ return new class extends Migration
             $table->string('status');
             $table->timestamps();
 
-            $table->foreignId('airports_id')->constrained();
-            $table->foreignId('flights_id')->constrained();
+            $table->foreignId('airports_id')->constrained()->onDelete('cascade')->onUpdate('cascade');
+            $table->foreignId('flights_id')->constrained()->onDelete('cascade')->onUpdate('cascade');
         });
     }
 

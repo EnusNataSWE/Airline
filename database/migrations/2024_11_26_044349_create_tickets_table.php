@@ -21,8 +21,8 @@ return new class extends Migration
             $table->float('price');
             $table->timestamps();
 
-            $table->foreignId('users_id')->constrained();
-            $table->foreignId('flights_id')->constrained();
+            $table->foreignId('users_id')->constrained()->onDelete('cascade')->onUpdate('cascade');
+            $table->foreignId('flights_id')->constrained()->onDelete('cascade')->onUpdate('cascade');
         });
     }
 
