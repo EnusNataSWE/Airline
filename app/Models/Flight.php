@@ -9,6 +9,8 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class Flight extends Model
 {
+    protected $guarded = [];
+
     public function tickets(): HasMany
     {
         return $this->hasMany(Ticket::class);

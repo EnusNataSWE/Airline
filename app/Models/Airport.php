@@ -7,6 +7,8 @@ use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 
 class Airport extends Model
 {
+    protected $guarded = [];
+
     public function flights(): BelongsToMany
     {
         return $this->belongsToMany(Flight::class)->withPivot('status');
