@@ -11,6 +11,6 @@ class Airport extends Model
 
     public function flights(): BelongsToMany
     {
-        return $this->belongsToMany(Flight::class)->withPivot('status');
+        return $this->belongsToMany(Flight::class)->withPivot('id','status');
     }
 }
