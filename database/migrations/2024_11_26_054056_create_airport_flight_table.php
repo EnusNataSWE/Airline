@@ -11,13 +11,13 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::create('airports_flights', function (Blueprint $table) {
+        Schema::create('airport_flight', function (Blueprint $table) {
             $table->id();
             $table->string('status');
             $table->timestamps();
 
-            $table->foreignId('airports_id')->constrained()->onDelete('cascade')->onUpdate('cascade');
-            $table->foreignId('flights_id')->constrained()->onDelete('cascade')->onUpdate('cascade');
+            $table->foreignId('airport_id')->constrained()->onDelete('cascade')->onUpdate('cascade');
+            $table->foreignId('flight_id')->constrained()->onDelete('cascade')->onUpdate('cascade');
         });
     }
 
