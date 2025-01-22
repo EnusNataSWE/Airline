@@ -24,9 +24,13 @@ class FactoryTest extends TestCase
             ->for($flight)
             ->create();
 
-        $user = User::findOrFail($ticket->user_id);
-        $airplane = Airplane::findOrFail($flight->airplane_id);
+        $user = $ticket->user;
+        $airplane = $flight->airplane;
         $airport = $flight->airports;
+
+        echo $user;
+        echo $airplane;
+        echo $airport;
 
         $this->assertTrue($user != []);
         $this->assertTrue($ticket != []);
