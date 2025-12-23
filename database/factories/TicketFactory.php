@@ -2,6 +2,7 @@
 
 namespace Database\Factories;
 
+use App\Models\Flight;
 use App\Models\User;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
@@ -27,7 +28,8 @@ class TicketFactory extends Factory
             'seat_number' => $this->faker->unique()->numberBetween(1,30),
             'class' => $this->faker->randomElement(['A','B','C']),
             'price' => 10.00,
-            'user_id' => User::factory()
+            'user_id' => User::factory(),
+            'flight_id' => Flight::factory()
         ];
     }
 }
